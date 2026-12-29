@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "scripts": {
+    "build": "node build-pages.cjs"
+  },
+  "dependencies": {
+    "sharp": "0.35.6"
+  }
+}
