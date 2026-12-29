@@ -1,0 +1,128 @@
+{
+  "entry": {
+    "live": "index.html",
+    "video": "fallback.html",
+    "article": ".tk-announcement",
+    "css": "announcement.css",
+    "controller": "playback.js",
+    "coverStyle": "live/cover.css",
+    "finaleScript": "live/finale.js",
+    "pattern": "assets/checks.svg"
+  },
+  "sections": {
+    "hero": {
+      "swap": "COVER",
+      "mobileMaxWidthPx": 979,
+      "mobile": "cover-mobile",
+      "wide": "cover-wide"
+    },
+    "idea": "film-0",
+    "generator": "film-1",
+    "templates": "film-2",
+    "appScreen": "film-3",
+    "gallery": {
+      "swap": "FINALE",
+      "mobileMaxWidthPx": 700,
+      "mobile": "finale-mobile",
+      "wide": "finale-wide"
+    }
+  },
+  "video": {
+    "film-0": {
+      "src": "assets/film-0-6871f653e1e4.mp4",
+      "poster": "assets/film-0-poster-b1a8f053e3e5.jpg",
+      "width": 1440,
+      "height": 900,
+      "fps": 60,
+      "frames": 456,
+      "durationSeconds": 7.6,
+      "bitrateBps": 7850252,
+      "bytes": 7464149,
+      "sha256": "6871f653e1e4e6cf4877a828088fb36b19b5c49576db70df8502503d8160a082"
+    },
+    "film-1": {
+      "src": "assets/film-1-5240801134c4.mp4",
+      "poster": "assets/film-1-poster-dd03a0a73a8f.jpg",
+      "width": 1440,
+      "height": 900,
+      "fps": 60,
+      "frames": 1080,
+      "durationSeconds": 18.0,
+      "bitrateBps": 3633530,
+      "bytes": 8189109,
+      "sha256": "5240801134c424e8c5775bd1a6d5faa13d06e966c615c82639a755d333194269"
+    },
+    "film-2": {
+      "src": "assets/film-2-f750390cfb10.mp4",
+      "poster": "assets/film-2-poster-639adafa7d2d.jpg",
+      "width": 1440,
+      "height": 900,
+      "fps": 60,
+      "frames": 840,
+      "durationSeconds": 14.0,
+      "bitrateBps": 7020569,
+      "bytes": 12297106,
+      "sha256": "f750390cfb10d8fb6f7c97c19a6954195567271f7f2c53c13661810557da3d7e"
+    },
+    "film-3": {
+      "src": "assets/film-3-7418d7f80d63.mp4",
+      "poster": "assets/film-3-poster-b6a8a156a5bb.jpg",
+      "width": 750,
+      "height": 1634,
+      "fps": 60,
+      "frames": 1200,
+      "durationSeconds": 20.0,
+      "bitrateBps": 6169294,
+      "bytes": 15437844,
+      "sha256": "7418d7f80d637bbc82a71036ea3e67484973f6e46b4e254c84920c6578b5602e"
+    },
+    "cover-mobile": {
+      "src": "video/cover-mobile.mp4",
+      "poster": "video/cover-mobile.jpg",
+      "width": 780,
+      "height": 900,
+      "fps": 60,
+      "frames": 492,
+      "durationSeconds": 8.2,
+      "bitrateBps": 6212090,
+      "bytes": 6374635,
+      "sha256": "5812e32f7f82373e339abca7f2f81575656963fd7e1785a7772b1d5e6ad289c7"
+    },
+    "cover-wide": {
+      "src": "video/cover-wide.mp4",
+      "poster": "video/cover-wide.jpg",
+      "width": 1440,
+      "height": 1200,
+      "fps": 60,
+      "frames": 492,
+      "durationSeconds": 8.2,
+      "bitrateBps": 7031745,
+      "bytes": 7214780,
+      "sha256": "ab8b645c0338c3f78e6ca19f9ba2e1dfcf5b1a3bb3bad85a731d06eb0b63cb46"
+    },
+    "finale-mobile": {
+      "src": "video/finale-mobile.mp4",
+      "poster": "video/finale-mobile.jpg",
+      "width": 800,
+      "height": 760,
+      "fps": 60,
+      "frames": 956,
+      "durationSeconds": 15.933333,
+      "bitrateBps": 6110112,
+      "bytes": 12182155,
+      "sha256": "9265d60bdc7f55125daa32988664be9fcf6a36c63c63c3dc1993048a39b7fb97"
+    },
+    "finale-wide": {
+      "src": "video/finale-wide.mp4",
+      "poster": "video/finale-wide.jpg",
+      "width": 1440,
+      "height": 648,
+      "fps": 60,
+      "frames": 956,
+      "durationSeconds": 15.933333,
+      "bitrateBps": 6915285,
+      "bytes": 13785830,
+      "sha256": "ae3ba64077f8d6f6c4ade651b7d1331ad36676a287b0bef3aeea808990c59561"
+    }
+  }
+}

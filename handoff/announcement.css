@@ -1,0 +1,220 @@
+
+@font-face{font-family:TKUnios;src:local("ALS Unios VF"),local("ALS Unios VF Regular"),local("ALSUniosVF-Regular");font-weight:100 900}
+@font-face{font-family:TKUniosStatic;src:local("ALS Unios Medium"),local("ALSUnios-Medium");font-weight:400 550}
+@font-face{font-family:TKUniosStatic;src:local("ALS Unios Bold"),local("ALSUnios-Bold");font-weight:551 900}
+@font-face{font-family:TKBackup;src:url("assets/font-71d5ee93cc1e.woff2");font-weight:100 900;unicode-range:U+0400-052F}
+@font-face{font-family:TKBackup;src:url("assets/font-3100e775e861.woff2");font-weight:100 900}
+.tk-announcement, .tk-announcement *{box-sizing:border-box}
+.tk-announcement{--rasp:#ff0044;--aqua:#1ecfda;--ink:#0c0b0b;--straw:#ffef83}
+:where(.tk-announcement) h1, :where(.tk-announcement) h2, :where(.tk-announcement) p, :where(.tk-announcement) figure{margin:0}
+.tk-announcement{background:white;color:var(--ink);font-family:TKUnios,TKUniosStatic,TKBackup,sans-serif;text-align:center;-webkit-font-smoothing:antialiased}
+.tk-announcement{overflow:hidden;isolation:isolate}
+:where(.tk-announcement) section{position:relative}
+:where(.tk-announcement) img, :where(.tk-announcement) svg{display:block;width:100%;height:auto;user-select:none;pointer-events:none}
+
+:where(.tk-announcement) h1, :where(.tk-announcement) h2{font-weight:510;line-height:.96;font-size:7.6vw;letter-spacing:-.055em;text-wrap:balance}
+:where(.tk-announcement) h1{font-size:8.7vw;font-weight:650}
+:where(.tk-announcement) p{font-size:2vw;line-height:1.28;letter-spacing:-.024em;font-weight:470;margin:1.65vw auto 0;text-wrap:balance}
+:where(.tk-announcement) header{position:relative;z-index:3}
+@font-face{font-family:TKCoverRegular;src:local("ALS Unios Regular"),local("ALSUnios-Regular")}
+.tk-story{
+ --space:clamp(72px,7vw,126px);
+ --type:clamp(20px,1.94vw,32px);
+ --movie:min(80vw,1320px,112svh);
+ color:#000;background:#fff;
+}
+.tk-story section{display:flow-root}
+.tk-story h2{
+ font:500 clamp(42px,4.93vw,81px)/1.04 TKUniosStatic,TKUnios,TKBackup,sans-serif;
+ letter-spacing:-.012em;
+}
+.tk-story p{
+ font:400 var(--type)/1.34 TKCoverRegular,TKUnios,TKBackup,sans-serif;
+ max-width:min(86vw,28.5em);
+ margin:0 auto;letter-spacing:-.012em;text-wrap:balance
+}
+.tk-story h2+p{margin-top:.78em}
+.tk-idea{padding-top:clamp(36px,3vw,60px)}
+.tk-story .tk-idea p{max-width:min(86vw,29em)}
+.tk-film{position:relative;width:var(--movie);max-width:100%;margin:clamp(24px,3vw,54px) auto 0}
+.tk-idea .tk-film{width:min(94vw,1580px,150svh);margin-top:clamp(12px,1.25vw,24px)}
+.tk-film video{width:100%;height:auto;aspect-ratio:8/5;display:block;background:white}
+.tk-film button{
+ display:grid;place-items:center;position:absolute;inset:auto 2.2% 3.4% auto;border:0;
+ background:#fff;color:#111;box-shadow:0 2px 12px #163c421c;
+ border-radius:50%;width:clamp(38px,3.3vw,54px);aspect-ratio:1;cursor:pointer;
+ opacity:0;transition:opacity .17s ease;padding:0
+}
+.tk-film button svg{width:45%;fill:currentColor}
+.tk-film:hover button,.tk-film button:focus-visible,.tk-film button[data-stopped]{opacity:1}
+.tk-film button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.tk-film button:not([data-stopped]) .tk-play,.tk-film button[data-stopped] .tk-pause{display:none}
+.tk-film video{cursor:pointer}
+
+.tk-templates,.tk-app-screen{padding-top:var(--space)}
+.tk-templates p{max-width:min(86vw,29.4em)}
+.tk-app-screen .tk-phone{
+ position:relative;z-index:1;width:var(--phone-width);margin:0 auto;
+ padding:var(--rim);background:white;border-radius:13% / 6.05%;
+ filter:drop-shadow(0 10px 24px rgba(34,66,73,.09)) drop-shadow(0 1px 3px rgba(25,65,68,.08))
+}
+.tk-phone video{aspect-ratio:750/1634;border-radius:12% / 5.51%;background:#c1dfe3}
+.tk-phone button{right:5%;bottom:4%}
+.tk-gallery{
+ background:#fff;color:#000;overflow:hidden;
+ padding-block:clamp(56px,5vw,92px) 0
+}
+.tk-story .tk-gallery p{max-width:min(90vw,28.5em)}
+.tk-reel{
+ width:min(100%,1830px, max(1050px, 216svh - 35vw));aspect-ratio:20/9;
+ margin:clamp(10px,.7vw,16px) auto clamp(10px,.8vw,18px);
+}
+.tk-reel canvas{display:block;width:100%;height:100%}
+@media(max-width:700px){
+ .tk-story{--space:clamp(60px,14vw,92px);--type:clamp(17px,4.55vw,23px);--movie:95vw}
+ .tk-story h2{font-size:clamp(32px,8.35vw,46px);max-width:94vw;margin-inline:auto;line-height:1.04}
+ .tk-story p,.tk-story .tk-idea p,.tk-story .tk-templates p,.tk-story .tk-gallery p{max-width:min(90vw,26em)}
+ .tk-story .tk-idea .tk-film{width:110%;max-width:none;margin:8px 0 0 -5%}
+ .tk-story .tk-idea button{right:7%}
+ .tk-gallery{padding-block:12vw 0}
+ .tk-reel{width:100%;aspect-ratio:20/19;margin-block:4vw 6vw}
+ .tk-story .tk-gallery p br{display:none}
+ .tk-story .tk-gallery h2{font-size:7.95vw}
+ .tk-film button{width:34px}
+}
+@media(prefers-reduced-motion:reduce){
+ .tk-film button{transition:none}
+}
+
+
+.tk-announcement{--slant:min(6.5vw,110px)}
+.tk-hero{
+ --art:min(71.5vw,109.2svh,1287px);
+ display:flex;flex-direction:column;align-items:center;
+ isolation:isolate;color:#000;padding:clamp(28px,2.65vw,64px) 0 0;
+}
+.tk-hero::before{
+ content:"";position:absolute;inset:0 0 calc(var(--art)*.12);background:#98dcdf;z-index:-1;
+ clip-path:polygon(0 0,100% 0,100% 100%,0 calc(100% - var(--slant)));
+}
+.tk-project-tabs{
+ display:flex;justify-content:center;font:500 clamp(16px,1.389vw,26px)/1.25 TKUniosStatic,TKUnios,TKBackup,sans-serif;
+ letter-spacing:0
+}
+.tk-project-tabs span{
+ color:rgb(0 0 0 / .5);padding:.3em .4em .46em;border-bottom:2px solid transparent
+}
+.tk-project-tabs span[aria-current]{color:#000;border-color:currentColor}
+.tk-hero h1{
+ font:700 clamp(50px,5.3vw,104px)/.96 TKUniosStatic,TKUnios,TKBackup,sans-serif;
+ letter-spacing:.006em;margin:clamp(24px,2vw,44px) auto 0;text-wrap:initial;
+}
+.tk-hero p{
+ margin:clamp(18px,1.65vw,36px) auto 0;max-width:min(88vw,29em);text-wrap:balance;
+ font:500 clamp(20px,2.084vw,30px)/1.32 TKUniosStatic,TKUnios,TKBackup,sans-serif;
+ letter-spacing:0;
+}
+.tk-tower{position:relative;isolation:isolate;flex:none;width:var(--art);margin:clamp(16px,1.55vw,32px) 0 0}
+.tk-tower>svg{position:relative}
+
+@media(max-width:979px){
+ .tk-hero{--art:min(98vw,104svh,910px);padding-top:clamp(18px,4vw,36px)}
+ .tk-project-tabs{font-size:clamp(13px,4vw,18px)}
+ .tk-project-tabs span{padding-block:.55em}
+ .tk-hero h1{font-size:clamp(28px,9.1vw,64px);letter-spacing:-.01em;line-height:1.02;margin-top:clamp(18px,4.8vw,32px)}
+ .tk-hero p{font-size:clamp(16px,4.55vw,23px);letter-spacing:-.01em;line-height:1.34;max-width:min(89vw,28em)}
+ .tk-hero::before{bottom:calc(var(--art)*.135)}
+}
+.tk-story .tk-idea .tk-film+p{margin-block:clamp(12px,1.5vw,32px) clamp(48px,5.5vw,96px)}
+.tk-tower svg{overflow:visible}
+
+.tk-film.tk-mac{
+ --light:clamp(5px,.71vw,11px);
+ overflow:hidden;border:1px solid #dcdfe1;
+ border-radius:clamp(10px,1.25vw,20px);background:#fff;
+}
+.tk-mac-bar{
+ display:flex;align-items:center;height:clamp(17px,2.18vw,36px);
+ padding-left:calc(var(--light)*1.4);background:#f8f9f9;border-bottom:1px solid #eceeef;
+}
+.tk-mac-bar i{
+ width:var(--light);height:var(--light);border-radius:50%;
+ background:#d5d7da;box-shadow:calc(var(--light)*1.6) 0 #d5d7da,calc(var(--light)*3.2) 0 #d5d7da;
+}
+
+.tk-generator{padding-top:calc(var(--slant) + clamp(30px,3.6vw,68px))}
+.tk-generator::before{
+ content:"";position:absolute;inset:0 0 auto;height:73%;background:#f3ee89;
+ clip-path:polygon(0 0,100% var(--slant),100% 100%,0 calc(100% - var(--slant)));
+}
+.tk-showcase{
+ padding-bottom:calc(var(--phone-width)*.125);
+ --rim:min(1vw,5px);
+ --phone-width:min(74vw,calc(890px * 750 / 1634 + 2 * var(--rim)));
+ position:relative;margin-top:clamp(32px,3.3vw,62px)}
+.tk-checks{
+ --cell:clamp(64px,7.5vw,136px);
+ position:absolute;inset:4% 0 0;overflow:hidden;pointer-events:none;
+ background:#98dcdf;clip-path:polygon(0 20%,100% 0,100% 100%,0 100%)
+}
+.tk-checks::before{
+ content:"";position:absolute;inset:0 calc(-1 * var(--cell)) calc(-1 * var(--cell)) 0;
+ background:url("assets/checks.svg") repeat center / calc(2 * var(--cell)) calc(2 * var(--cell))
+}
+.tk-checks{
+ --gap:calc((100% - var(--phone-width)) / 2);
+ --near:min(62px,var(--gap)*.47);
+ --far:min(108px,var(--gap)*.67);
+ --star:min(84px,var(--gap)*.74)
+}
+.tk-checks svg{
+ position:absolute;translate:-50% -50%;width:var(--star);
+ transform:scale(.82);transform-origin:center;
+}
+.tk-checks svg:nth-child(1){left:calc(var(--gap) - var(--near));top:33%;width:calc(var(--star)*.77)}
+.tk-checks svg:nth-child(2){left:calc(var(--gap) - var(--near)*.8);top:63%;width:calc(var(--star)*.36)}
+.tk-checks svg:nth-child(3){left:calc(var(--gap) - var(--far));top:70%;width:calc(var(--star)*.62)}
+.tk-checks svg:nth-child(4){left:calc(100% - var(--gap) + var(--near));top:53%}
+/* Six frames at 24 fps in the onigiri shot. The tips squeeze on alternating axes. */
+@keyframes tk-twinkle{
+ 0%,100%{transform:scale(1,.62)}
+ 50%{transform:scale(.62,1)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .tk-checks svg{animation:tk-twinkle 250ms ease-in-out infinite paused}
+ .tk-checks svg:nth-child(1){animation-delay:-42ms}
+ .tk-checks svg:nth-child(2){animation-delay:-83ms}
+ .tk-checks svg:nth-child(3){animation-delay:-125ms}
+ .tk-checks.tk-running svg{animation-play-state:running}
+}
+/* One square along both axes returns the checkerboard to its initial phase. */
+@media(prefers-reduced-motion:no-preference){
+ .tk-checks::before{animation:tk-drift 14s linear infinite paused}
+ .tk-checks.tk-running::before{animation-play-state:running}
+}
+@keyframes tk-drift{to{transform:translate3d(calc(-1 * var(--cell)),calc(-1 * var(--cell)),0)}}
+.tk-showcase::after{
+ content:"";position:absolute;inset:auto 0 -1px;height:18%;
+ background:#fff;clip-path:polygon(0 calc(100% - 2px),100% 0,100% 100%,0 100%)
+}
+@media(max-width:700px){
+ .tk-film.tk-mac{width:93vw}
+ .tk-generator{padding-top:calc(var(--slant) + 8vw)}
+ .tk-checks{--cell:10.5vw}
+ .tk-showcase::after{height:14%}
+}
+
+
+/* Static HTML uses native film controls and responsive stills. */
+.tk-announcement:not(.tk-enhanced) .tk-film button{display:none}
+.tk-clip{position:relative;overflow:hidden}
+.tk-clip picture,.tk-clip video,.tk-clip img{
+ position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block
+}
+.tk-clip video{visibility:hidden}
+.tk-clip.tk-playing video{visibility:visible}
+.tk-cover-video{width:100%;flex:none;aspect-ratio:6/5}
+.tk-hero:has(.tk-cover-video)::before{clip-path:none;bottom:20%}
+@media(max-width:979px){
+ .tk-cover-video{aspect-ratio:13/15}
+}
