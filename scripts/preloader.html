@@ -1,0 +1,180 @@
+<style>
+#preloader { display:none }
+html.loading { overflow:hidden; background:#98dcdf }
+.loading body > :is(.studio,main) { display:none }
+.loading #preloader {
+  position:fixed; inset:0; display:grid; place-content:center; justify-items:center;
+  background:#98dcdf; z-index:10;
+}
+#preloader img {
+  width:104px; height:104px; transform-origin:50% 87%;
+  animation:hop 1.35s linear infinite;
+}
+#preloader .shadow {
+  width:62px; height:8px; margin-top:-12px; border-radius:50%;
+  background:#18424c; opacity:.19; filter:blur(3px);
+  animation:lift 1.35s ease-in-out infinite;
+}
+#preloader .track {
+  width:min(192px,60vw); height:5px; margin-top:24px; border-radius:5px;
+  overflow:hidden; background:rgb(255 255 255 / .68);
+}
+#preloader .fill {
+  height:100%; background:var(--rasp); border-radius:inherit;
+  transform:translateX(-100%); transition:transform 100ms linear;
+}
+#preloader button {
+  margin-top:20px; border:0; background:transparent; color:var(--ink);
+  font:500 16px/1.3 system-ui,sans-serif; text-decoration:underline; cursor:pointer;
+}
+@keyframes hop {
+  0%, 76%, 100% { transform:translateY(0) }
+  8%  { transform:scale(1.055,.92) }
+  15% { transform:translateY(-18px) scale(.98,1.035) }
+  22% { transform:translateY(-31px) }
+  29% { transform:translateY(-39px) }
+  36% { transform:translateY(-42px) }
+  43% { transform:translateY(-39px) }
+  50% { transform:translateY(-31px) }
+  57% { transform:translateY(-18px) scale(.98,1.035) }
+  64% { transform:scale(1.06,.91) }
+  70% { transform:scale(.99,1.02) }
+}
+@keyframes lift {
+  0%, 8%, 64%, 100% { transform:scaleX(1); opacity:.19 }
+  36% { transform:scaleX(.62); opacity:.08 }
+}
+@media (prefers-reduced-motion:reduce) {
+  #preloader :is(img,.shadow) { animation:none }
+  #preloader .fill { transition:none }
+}
+</style>
+<div id="preloader">
+  <img width="104" height="104" alt="" src="@@ROLL@@">
+  <div class="shadow"></div>
+  <div class="track" role="progressbar" aria-label="Загрузка анонса" aria-valuenow="0">
+    <div class="fill"></div>
+  </div>
+  <button type="button" hidden>Повторить загрузку</button>
+</div>
+<script>
+(() => {
+  const loader = document.getElementById('preloader');
+  if (location.protocol === 'file:') {
+    loader.remove();
+    return;
+  }
+  const root = document.documentElement;
+  const bar = loader.querySelector('.track');
+  const fill = loader.querySelector('.fill');
+  const retry = loader.querySelector('button');
+  const sizes = @@SIZES@@;
+  const total = Object.values(sizes).reduce((sum, size) => sum + size, 0);
+  const loaded = new Map();
+
+  function report(url, bytes) {
+    loaded.set(url, bytes);
+    const count = [...loaded.values()].reduce((sum, size) => sum + size, 0);
+    const percent = Math.floor(100 * count / total);
+    bar.setAttribute('aria-valuenow', percent);
+    fill.style.transform = 'translateX(' + (percent - 100) + '%)';
+  }
+
+  // Use the downloaded bytes for playback, including on browsers that make range requests.
+  function downloadMovie(url) {
+    return new Promise((resolve, reject) => {
+      const request = new XMLHttpRequest();
+      request.open('GET', url);
+      request.responseType = 'blob';
+      let timer;
+      const watch = () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => request.abort(), 30000);
+      };
+      request.onprogress = event => {
+        watch();
+        report(url, Math.min(event.loaded, sizes[url] - 1));
+      };
+      request.onloadend = () => {
+        clearTimeout(timer);
+        if (request.status !== 200 || request.response?.size !== sizes[url]) {
+          report(url, 0);
+          reject(new Error('Incomplete download: ' + url));
+          return;
+        }
+        resolve(request.response);
+      };
+      watch();
+      request.send();
+    });
+  }
+
+  // Asset names contain content hashes. Ignore unavailable or full browser storage.
+  async function openMovieCache() {
+    try {
+      const cache = await caches.open('takedo-announcement-videos');
+      const active = new Set(Object.keys(sizes).map(url => new URL(url, document.baseURI).href));
+      for (const request of await cache.keys()) {
+        if (!active.has(request.url)) await cache.delete(request);
+      }
+      return cache;
+    } catch {
+      return null;
+    }
+  }
+
+  const movieCache = openMovieCache();
+
+  async function loadMovie(video) {
+    const url = video.getAttribute('src');
+    const cache = await movieCache;
+    let blob;
+    if (cache) {
+      blob = await cache.match(url).then(response => response?.blob()).catch(() => null);
+    }
+    if (blob?.size !== sizes[url]) {
+      blob = await downloadMovie(url);
+      if (cache) cache.put(url, new Response(blob)).catch(() => {});
+    }
+    video.src = URL.createObjectURL(blob);
+    report(url, sizes[url]);
+  }
+
+  async function loadArtwork() {
+    const images = Object.keys(sizes).filter(url => /\.(webp|png|jpg)$/.test(url));
+    await Promise.all(images.map(async url => {
+      const image = new Image();
+      image.src = url;
+      await image.decode();
+      report(url, sizes[url]);
+    }));
+    await document.fonts.load('400 16px Backup', 'Аa');
+    for (const url of Object.keys(sizes)) {
+      if (url.endsWith('.woff2')) report(url, sizes[url]);
+    }
+  }
+
+  async function start() {
+    retry.hidden = true;
+    const videos = document.querySelectorAll('video[src^="assets/"]');
+    let timer;
+    const artworkTimeout = new Promise((_, reject) => {
+      timer = setTimeout(() => reject(new Error('Artwork timed out')), 30000);
+    });
+    const artwork = Promise.race([loadArtwork(), artworkTimeout]).finally(() => clearTimeout(timer));
+    const results = await Promise.allSettled([artwork, ...Array.from(videos, loadMovie)]);
+    if (results.some(result => result.status === 'rejected')) {
+      // Failed CSS font and SVG image requests need a fresh document.
+      retry.onclick = results[0].status === 'rejected' ? () => location.reload() : start;
+      retry.hidden = false;
+      return;
+    }
+    await new Promise(resolve => setTimeout(resolve, 100));
+    root.classList.remove('loading');
+    loader.remove();
+  }
+
+  root.classList.add('loading');
+  document.addEventListener('DOMContentLoaded', start, {once:true});
+})();
+</script>
