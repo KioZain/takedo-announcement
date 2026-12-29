@@ -29,12 +29,13 @@ async function build(input) {
     throw new Error('Expected a standalone export with embedded videos.');
   }
 
-  // Keep the SVG geometry and <use> references intact. Only encode visible sprites.
+  // The canvas finale looks up s1 through s6 by ID, including rolls absent from the cover.
   const preloads = [];
   let roll;
   const sprites = /<image id="(s\w+)" [^>]*?href="(data:image\/png;base64,[^"]+)"\/>/g;
   for (const [tag, id, data] of html.matchAll(sprites)) {
-    if (!html.includes('href="#' + id + '"')) {
+    const usedByFinale = /^s[1-6]$/.test(id) && html.includes('class="reel"');
+    if (!usedByFinale && !html.includes('href="#' + id + '"')) {
       html = html.replace(tag, '');
       continue;
     }
