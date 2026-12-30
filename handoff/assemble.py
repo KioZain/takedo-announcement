@@ -26,16 +26,16 @@ def main():
     files = {"announcement.css", "playback.js", "assets/checks.svg"}
     files.update("assets/" + f.name for f in (ROOT / "assets").glob("font-*.woff2"))
     films = {f"film-{i}" for i in range(4)}
-    for block, use_video, dependency in [
-        ("COVER", args.video_cover, "live/cover.css"),
-        ("FINALE", args.video_finale, "live/finale.js"),
+    for block, use_video, dependencies in [
+        ("COVER", args.video_cover, ("live/cover.css", "live/gsap.min.js", "live/cover.js")),
+        ("FINALE", args.video_finale, ("live/finale.js",)),
     ]:
         if use_video:
             html = html.replace(between(html, block), between(fallback, block))
-            html = "".join(line for line in html.splitlines(True) if dependency not in line)
+            html = "".join(line for line in html.splitlines(True) if not any(dep in line for dep in dependencies))
             films.update(block.lower() + "-" + size for size in ("wide", "mobile"))
         else:
-            files.add(dependency)
+            files.update(dependencies)
     if args.video_cover and args.video_finale:
         html = fallback
     else:

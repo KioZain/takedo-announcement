@@ -3,9 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Тэйкидо · SVG и Canvas</title>
+<title>Конструктор сетов для Тэйкидо · GSAP и Canvas</title>
 <link rel="stylesheet" href="announcement.css">
 <link rel="stylesheet" href="live/cover.css">
+<script src="live/gsap.min.js" defer></script>
+<script src="live/cover.js" defer></script>
 <script src="playback.js" defer></script>
 <script src="live/finale.js" defer></script>
 </head>
@@ -14,9 +16,9 @@
 <article class="tk-announcement">
 <section class="tk-hero" id="tk-sets">
  <header>
-  <div class="tk-project-tabs"><span>Мобильное приложение</span><span aria-current="page">Оформление сетов</span></div>
-  <h1>Оформление<br>сетов для «Тэйкидо»</h1>
-  <p>В&nbsp;студию обратились за&nbsp;идеей для&nbsp;оформления сетов в&nbsp;приложении «Тэйкидо». Придумали, как&nbsp;подать роллы аппетитно и&nbsp;с&nbsp;характером. Из&nbsp;одних и&nbsp;тех&nbsp;же снимков легко собрать новый сет и&nbsp;нарисовать целую&nbsp;картину.</p>
+  <div class="tk-project-tabs"><span>Мобильное приложение</span><span aria-current="page">Конструктор сетов</span></div>
+  <h1>Конструктор сетов<br>для&nbsp;Тэйкидо</h1>
+  <p>В&nbsp;студию обратились за&nbsp;идеей для&nbsp;оформления сетов в&nbsp;приложении «Тэйкидо». Придумали, как&nbsp;подать роллы наглядно, аппетитно и&nbsp;технологично. А&nbsp;заодно научили их&nbsp;танцевать.</p>
  </header>
 
  <!-- COVER -->
@@ -30,88 +32,88 @@
  </svg></div>
  <svg viewBox="-140 -96 280 317" aria-hidden="true">
   <g transform="translate(0 -41.32)" data-floor="0">
-   <g class="tk-reply" style="--step:tk-reply-12;--burst:0.008s;--angle:-10deg;--x:0px;--y:-25.5px"><g class="tk-piece"><use class="tk-original" style="--photo:tk-recipe-0-2-2-4-2-0" href="#tk-s2" transform="translate(-41.904 -34.476) scale(72)"/><use class="tk-pair" style="--photo:tk-recipe-0-2-2-4-2-1" href="#tk-s4" transform="translate(-40.908 -35.656) scale(77.04)"/><use class="tk-ring" style="--photo:tk-recipe-0-2-2-4-2-2" href="#tk-s2" transform="translate(-41.904 -34.476) scale(72)"/></g></g>
+   <g class="tk-reply" data-lag="0.008" data-angle="-10" data-x="0" data-y="-25.5" data-odd="0" data-band="2"><g class="tk-piece"><use class="tk-original" href="#tk-s2" transform="translate(-41.904 -34.476) scale(72)"/><use class="tk-pair" href="#tk-s4" transform="translate(-40.908 -35.656) scale(77.04)"/><use class="tk-ring" href="#tk-s2" transform="translate(-41.904 -34.476) scale(72)"/></g></g>
   </g>
   <g transform="translate(-36 -19.288)" data-floor="0">
-   <g class="tk-reply" style="--step:tk-reply-13;--burst:0.033s;--angle:-10deg;--x:-4.9px;--y:-20.4px"><g class="tk-piece"><use class="tk-original" style="--photo:tk-recipe-1-2-2-1-2-0" href="#tk-s2" transform="translate(-41.904 -34.476) scale(72)"/><use class="tk-pair" style="--photo:tk-recipe-1-2-2-1-2-1" href="#tk-s1" transform="translate(-35.136 -36.852) scale(72)"/><use class="tk-ring" style="--photo:tk-recipe-1-2-2-1-2-2" href="#tk-s2" transform="translate(-41.904 -34.476) scale(72)"/></g></g>
+   <g class="tk-reply" data-lag="0.033" data-angle="-10" data-x="-4.9" data-y="-20.4" data-odd="1" data-band="2"><g class="tk-piece"><use class="tk-original" href="#tk-s2" transform="translate(-41.904 -34.476) scale(72)"/><use class="tk-pair" href="#tk-s1" transform="translate(-35.136 -36.852) scale(72)"/><use class="tk-ring" href="#tk-s2" transform="translate(-41.904 -34.476) scale(72)"/></g></g>
   </g>
   <g transform="translate(36 -19.288)" data-floor="0">
-   <g class="tk-reply" style="--step:tk-reply-8;--burst:0.033s;--angle:10deg;--x:4.9px;--y:-20.4px"><g class="tk-piece"><use class="tk-original" style="--photo:tk-recipe-1-2-6-1-2-0" href="#tk-s6" transform="translate(-36.864 -33.9) scale(72)"/><use class="tk-pair" style="--photo:tk-recipe-1-2-6-1-2-1" href="#tk-s1" transform="translate(-35.136 -36.852) scale(72)"/><use class="tk-ring" style="--photo:tk-recipe-1-2-6-1-2-2" href="#tk-s2" transform="translate(-41.904 -34.476) scale(72)"/></g></g>
+   <g class="tk-reply" data-lag="0.033" data-angle="10" data-x="4.9" data-y="-20.4" data-odd="1" data-band="2"><g class="tk-piece"><use class="tk-original" href="#tk-s6" transform="translate(-36.864 -33.9) scale(72)"/><use class="tk-pair" href="#tk-s1" transform="translate(-35.136 -36.852) scale(72)"/><use class="tk-ring" href="#tk-s2" transform="translate(-41.904 -34.476) scale(72)"/></g></g>
   </g>
   <g transform="translate(-72 2.744)" data-floor="0">
-   <g class="tk-reply" style="--step:tk-reply-14;--burst:0.035s;--angle:-10deg;--x:-9.8px;--y:-15.3px"><g class="tk-piece"><use class="tk-original" style="--photo:tk-recipe-0-2-2-4-2-0" href="#tk-s2" transform="translate(-41.904 -34.476) scale(72)"/><use class="tk-pair" style="--photo:tk-recipe-0-2-2-4-2-1" href="#tk-s4" transform="translate(-40.908 -35.656) scale(77.04)"/><use class="tk-ring" style="--photo:tk-recipe-0-2-2-4-2-2" href="#tk-s2" transform="translate(-41.904 -34.476) scale(72)"/></g></g>
+   <g class="tk-reply" data-lag="0.035" data-angle="-10" data-x="-9.8" data-y="-15.3" data-odd="0" data-band="2"><g class="tk-piece"><use class="tk-original" href="#tk-s2" transform="translate(-41.904 -34.476) scale(72)"/><use class="tk-pair" href="#tk-s4" transform="translate(-40.908 -35.656) scale(77.04)"/><use class="tk-ring" href="#tk-s2" transform="translate(-41.904 -34.476) scale(72)"/></g></g>
   </g>
   <g transform="translate(0 2.744)" data-floor="0">
-   <g class="tk-reply" style="--step:tk-reply-9;--burst:0.077s;--angle:10deg;--x:0px;--y:-15.3px"><g class="tk-piece"><use class="tk-original" style="--photo:tk-recipe-0-1-6-4-6-0" href="#tk-s6" transform="translate(-36.864 -33.9) scale(72)"/><use class="tk-pair" style="--photo:tk-recipe-0-1-6-4-6-1" href="#tk-s4" transform="translate(-40.908 -35.656) scale(77.04)"/><use class="tk-ring" style="--photo:tk-recipe-0-1-6-4-6-2" href="#tk-s6" transform="translate(-36.864 -33.9) scale(72)"/></g></g>
+   <g class="tk-reply" data-lag="0.077" data-angle="10" data-x="0" data-y="-15.3" data-odd="0" data-band="1"><g class="tk-piece"><use class="tk-original" href="#tk-s6" transform="translate(-36.864 -33.9) scale(72)"/><use class="tk-pair" href="#tk-s4" transform="translate(-40.908 -35.656) scale(77.04)"/><use class="tk-ring" href="#tk-s6" transform="translate(-36.864 -33.9) scale(72)"/></g></g>
   </g>
   <g transform="translate(72 2.744)" data-floor="0">
-   <g class="tk-reply" style="--step:tk-reply-4;--burst:0.035s;--angle:10deg;--x:9.8px;--y:-15.3px"><g class="tk-piece"><use class="tk-original" style="--photo:tk-recipe-0-2-1-4-2-0" href="#tk-s1" transform="translate(-35.136 -36.852) scale(72)"/><use class="tk-pair" style="--photo:tk-recipe-0-2-1-4-2-1" href="#tk-s4" transform="translate(-40.908 -35.656) scale(77.04)"/><use class="tk-ring" style="--photo:tk-recipe-0-2-1-4-2-2" href="#tk-s2" transform="translate(-41.904 -34.476) scale(72)"/></g></g>
+   <g class="tk-reply" data-lag="0.035" data-angle="10" data-x="9.8" data-y="-15.3" data-odd="0" data-band="2"><g class="tk-piece"><use class="tk-original" href="#tk-s1" transform="translate(-35.136 -36.852) scale(72)"/><use class="tk-pair" href="#tk-s4" transform="translate(-40.908 -35.656) scale(77.04)"/><use class="tk-ring" href="#tk-s2" transform="translate(-41.904 -34.476) scale(72)"/></g></g>
   </g>
   <g transform="translate(-108 24.776)" data-floor="0">
-   <g class="tk-reply" style="--step:tk-reply-15;--burst:0.011s;--angle:-10deg;--x:-14.7px;--y:-10.2px"><g class="tk-piece"><use class="tk-original" style="--photo:tk-recipe-1-2-2-1-2-0" href="#tk-s2" transform="translate(-41.904 -34.476) scale(72)"/><use class="tk-pair" style="--photo:tk-recipe-1-2-2-1-2-1" href="#tk-s1" transform="translate(-35.136 -36.852) scale(72)"/><use class="tk-ring" style="--photo:tk-recipe-1-2-2-1-2-2" href="#tk-s2" transform="translate(-41.904 -34.476) scale(72)"/></g></g>
+   <g class="tk-reply" data-lag="0.011" data-angle="-10" data-x="-14.7" data-y="-10.2" data-odd="1" data-band="2"><g class="tk-piece"><use class="tk-original" href="#tk-s2" transform="translate(-41.904 -34.476) scale(72)"/><use class="tk-pair" href="#tk-s1" transform="translate(-35.136 -36.852) scale(72)"/><use class="tk-ring" href="#tk-s2" transform="translate(-41.904 -34.476) scale(72)"/></g></g>
   </g>
   <g transform="translate(-36 24.776)" data-floor="0">
-   <g class="tk-reply" style="--step:tk-reply-10;--burst:0.095s;--angle:-10deg;--x:-4.9px;--y:-10.2px"><g class="tk-piece"><use class="tk-original" style="--photo:tk-recipe-1-1-6-1-6-0" href="#tk-s6" transform="translate(-36.864 -33.9) scale(72)"/><use class="tk-pair" style="--photo:tk-recipe-1-1-6-1-6-1" href="#tk-s1" transform="translate(-35.136 -36.852) scale(72)"/><use class="tk-ring" style="--photo:tk-recipe-1-1-6-1-6-2" href="#tk-s6" transform="translate(-36.864 -33.9) scale(72)"/></g></g>
+   <g class="tk-reply" data-lag="0.095" data-angle="-10" data-x="-4.9" data-y="-10.2" data-odd="1" data-band="1"><g class="tk-piece"><use class="tk-original" href="#tk-s6" transform="translate(-36.864 -33.9) scale(72)"/><use class="tk-pair" href="#tk-s1" transform="translate(-35.136 -36.852) scale(72)"/><use class="tk-ring" href="#tk-s6" transform="translate(-36.864 -33.9) scale(72)"/></g></g>
   </g>
   <g transform="translate(36 24.776)" data-floor="0">
-   <g class="tk-reply" style="--step:tk-reply-5;--burst:0.095s;--angle:10deg;--x:4.9px;--y:-10.2px"><g class="tk-piece"><use class="tk-original" style="--photo:tk-recipe-1-1-1-1-6-0" href="#tk-s1" transform="translate(-35.136 -36.852) scale(72)"/><use class="tk-pair" style="--photo:tk-recipe-1-1-1-1-6-1" href="#tk-s1" transform="translate(-35.136 -36.852) scale(72)"/><use class="tk-ring" style="--photo:tk-recipe-1-1-1-1-6-2" href="#tk-s6" transform="translate(-36.864 -33.9) scale(72)"/></g></g>
+   <g class="tk-reply" data-lag="0.095" data-angle="10" data-x="4.9" data-y="-10.2" data-odd="1" data-band="1"><g class="tk-piece"><use class="tk-original" href="#tk-s1" transform="translate(-35.136 -36.852) scale(72)"/><use class="tk-pair" href="#tk-s1" transform="translate(-35.136 -36.852) scale(72)"/><use class="tk-ring" href="#tk-s6" transform="translate(-36.864 -33.9) scale(72)"/></g></g>
   </g>
   <g transform="translate(108 24.776)" data-floor="0">
-   <g class="tk-reply" style="--step:tk-reply-0;--burst:0.011s;--angle:10deg;--x:14.7px;--y:-10.2px"><g class="tk-piece"><use class="tk-original" style="--photo:tk-recipe-1-2-4-1-2-0" href="#tk-s4" transform="translate(-40.908 -35.656) scale(77.04)"/><use class="tk-pair" style="--photo:tk-recipe-1-2-4-1-2-1" href="#tk-s1" transform="translate(-35.136 -36.852) scale(72)"/><use class="tk-ring" style="--photo:tk-recipe-1-2-4-1-2-2" href="#tk-s2" transform="translate(-41.904 -34.476) scale(72)"/></g></g>
+   <g class="tk-reply" data-lag="0.011" data-angle="10" data-x="14.7" data-y="-10.2" data-odd="1" data-band="2"><g class="tk-piece"><use class="tk-original" href="#tk-s4" transform="translate(-40.908 -35.656) scale(77.04)"/><use class="tk-pair" href="#tk-s1" transform="translate(-35.136 -36.852) scale(72)"/><use class="tk-ring" href="#tk-s2" transform="translate(-41.904 -34.476) scale(72)"/></g></g>
   </g>
   <g transform="translate(-72 46.808)" data-floor="0">
-   <g class="tk-reply" style="--step:tk-reply-11;--burst:0.072s;--angle:-10deg;--x:-9.8px;--y:-5.1px"><g class="tk-piece"><use class="tk-original" style="--photo:tk-recipe-0-1-6-4-6-0" href="#tk-s6" transform="translate(-36.864 -33.9) scale(72)"/><use class="tk-pair" style="--photo:tk-recipe-0-1-6-4-6-1" href="#tk-s4" transform="translate(-40.908 -35.656) scale(77.04)"/><use class="tk-ring" style="--photo:tk-recipe-0-1-6-4-6-2" href="#tk-s6" transform="translate(-36.864 -33.9) scale(72)"/></g></g>
+   <g class="tk-reply" data-lag="0.072" data-angle="-10" data-x="-9.8" data-y="-5.1" data-odd="0" data-band="1"><g class="tk-piece"><use class="tk-original" href="#tk-s6" transform="translate(-36.864 -33.9) scale(72)"/><use class="tk-pair" href="#tk-s4" transform="translate(-40.908 -35.656) scale(77.04)"/><use class="tk-ring" href="#tk-s6" transform="translate(-36.864 -33.9) scale(72)"/></g></g>
   </g>
   <g transform="translate(0 46.808)" data-floor="0">
-   <g class="tk-reply" style="--step:tk-reply-6;--burst:0.147s;--angle:-10deg;--x:0px;--y:-5.1px"><g class="tk-piece"><use class="tk-original" style="--photo:tk-recipe-0-0-1-4-1-0" href="#tk-s1" transform="translate(-35.136 -36.852) scale(72)"/><use class="tk-pair" style="--photo:tk-recipe-0-0-1-4-1-1" href="#tk-s4" transform="translate(-40.908 -35.656) scale(77.04)"/><use class="tk-ring" style="--photo:tk-recipe-0-0-1-4-1-2" href="#tk-s1" transform="translate(-35.136 -36.852) scale(72)"/></g></g>
+   <g class="tk-reply" data-lag="0.147" data-angle="-10" data-x="0" data-y="-5.1" data-odd="0" data-band="0"><g class="tk-piece"><use class="tk-original" href="#tk-s1" transform="translate(-35.136 -36.852) scale(72)"/><use class="tk-pair" href="#tk-s4" transform="translate(-40.908 -35.656) scale(77.04)"/><use class="tk-ring" href="#tk-s1" transform="translate(-35.136 -36.852) scale(72)"/></g></g>
   </g>
   <g transform="translate(72 46.808)" data-floor="0">
-   <g class="tk-reply" style="--step:tk-reply-1;--burst:0.072s;--angle:10deg;--x:9.8px;--y:-5.1px"><g class="tk-piece"><use class="tk-original" style="--photo:tk-recipe-0-1-4-4-6-0" href="#tk-s4" transform="translate(-40.908 -35.656) scale(77.04)"/><use class="tk-pair" style="--photo:tk-recipe-0-1-4-4-6-1" href="#tk-s4" transform="translate(-40.908 -35.656) scale(77.04)"/><use class="tk-ring" style="--photo:tk-recipe-0-1-4-4-6-2" href="#tk-s6" transform="translate(-36.864 -33.9) scale(72)"/></g></g>
+   <g class="tk-reply" data-lag="0.072" data-angle="10" data-x="9.8" data-y="-5.1" data-odd="0" data-band="1"><g class="tk-piece"><use class="tk-original" href="#tk-s4" transform="translate(-40.908 -35.656) scale(77.04)"/><use class="tk-pair" href="#tk-s4" transform="translate(-40.908 -35.656) scale(77.04)"/><use class="tk-ring" href="#tk-s6" transform="translate(-36.864 -33.9) scale(72)"/></g></g>
   </g>
   <g transform="translate(-36 68.84)" data-floor="0">
-   <g class="tk-reply" style="--step:tk-reply-7;--burst:0.13s;--angle:-10deg;--x:-4.9px;--y:0px"><g class="tk-piece"><use class="tk-original" style="--photo:tk-recipe-1-0-1-1-1-0" href="#tk-s1" transform="translate(-35.136 -36.852) scale(72)"/><use class="tk-pair" style="--photo:tk-recipe-1-0-1-1-1-1" href="#tk-s1" transform="translate(-35.136 -36.852) scale(72)"/><use class="tk-ring" style="--photo:tk-recipe-1-0-1-1-1-2" href="#tk-s1" transform="translate(-35.136 -36.852) scale(72)"/></g></g>
+   <g class="tk-reply" data-lag="0.13" data-angle="-10" data-x="-4.9" data-y="0" data-odd="1" data-band="0"><g class="tk-piece"><use class="tk-original" href="#tk-s1" transform="translate(-35.136 -36.852) scale(72)"/><use class="tk-pair" href="#tk-s1" transform="translate(-35.136 -36.852) scale(72)"/><use class="tk-ring" href="#tk-s1" transform="translate(-35.136 -36.852) scale(72)"/></g></g>
   </g>
   <g transform="translate(36 68.84)" data-floor="0">
-   <g class="tk-reply" style="--step:tk-reply-2;--burst:0.13s;--angle:10deg;--x:4.9px;--y:0px"><g class="tk-piece"><use class="tk-original" style="--photo:tk-recipe-1-0-4-1-1-0" href="#tk-s4" transform="translate(-40.908 -35.656) scale(77.04)"/><use class="tk-pair" style="--photo:tk-recipe-1-0-4-1-1-1" href="#tk-s1" transform="translate(-35.136 -36.852) scale(72)"/><use class="tk-ring" style="--photo:tk-recipe-1-0-4-1-1-2" href="#tk-s1" transform="translate(-35.136 -36.852) scale(72)"/></g></g>
+   <g class="tk-reply" data-lag="0.13" data-angle="10" data-x="4.9" data-y="0" data-odd="1" data-band="0"><g class="tk-piece"><use class="tk-original" href="#tk-s4" transform="translate(-40.908 -35.656) scale(77.04)"/><use class="tk-pair" href="#tk-s1" transform="translate(-35.136 -36.852) scale(72)"/><use class="tk-ring" href="#tk-s1" transform="translate(-35.136 -36.852) scale(72)"/></g></g>
   </g>
   <g transform="translate(-72 90.872)" data-floor="1">
-   <g class="tk-reply" style="--step:tk-reply-28;--burst:0.072s;--angle:-10deg;--x:-9.8px;--y:5.1px"><g class="tk-piece"><use class="tk-original" style="--photo:tk-recipe-0-1-1-4-6-0" href="#tk-s1" transform="translate(-35.136 -36.852) scale(72)"/><use class="tk-pair" style="--photo:tk-recipe-0-1-1-4-6-1" href="#tk-s4" transform="translate(-40.908 -35.656) scale(77.04)"/><use class="tk-ring" style="--photo:tk-recipe-0-1-1-4-6-2" href="#tk-s6" transform="translate(-36.864 -33.9) scale(72)"/></g></g>
+   <g class="tk-reply" data-lag="0.072" data-angle="-10" data-x="-9.8" data-y="5.1" data-odd="0" data-band="1"><g class="tk-piece"><use class="tk-original" href="#tk-s1" transform="translate(-35.136 -36.852) scale(72)"/><use class="tk-pair" href="#tk-s4" transform="translate(-40.908 -35.656) scale(77.04)"/><use class="tk-ring" href="#tk-s6" transform="translate(-36.864 -33.9) scale(72)"/></g></g>
   </g>
   <g transform="translate(0 90.872)" data-floor="0">
-   <g class="tk-reply" style="--step:tk-reply-3;--burst:0.147s;--angle:10deg;--x:0px;--y:5.1px"><g class="tk-piece"><use class="tk-original" style="--photo:tk-recipe-0-0-4-4-1-0" href="#tk-s4" transform="translate(-40.908 -35.656) scale(77.04)"/><use class="tk-pair" style="--photo:tk-recipe-0-0-4-4-1-1" href="#tk-s4" transform="translate(-40.908 -35.656) scale(77.04)"/><use class="tk-ring" style="--photo:tk-recipe-0-0-4-4-1-2" href="#tk-s1" transform="translate(-35.136 -36.852) scale(72)"/></g></g>
+   <g class="tk-reply" data-lag="0.147" data-angle="10" data-x="0" data-y="5.1" data-odd="0" data-band="0"><g class="tk-piece"><use class="tk-original" href="#tk-s4" transform="translate(-40.908 -35.656) scale(77.04)"/><use class="tk-pair" href="#tk-s4" transform="translate(-40.908 -35.656) scale(77.04)"/><use class="tk-ring" href="#tk-s1" transform="translate(-35.136 -36.852) scale(72)"/></g></g>
   </g>
   <g transform="translate(72 90.872)" data-floor="1">
-   <g class="tk-reply" style="--step:tk-reply-20;--burst:0.072s;--angle:10deg;--x:9.8px;--y:5.1px"><g class="tk-piece"><use class="tk-original" style="--photo:tk-recipe-0-1-3-4-6-0" href="#tk-s3" transform="translate(-34.992 -33.756) scale(72)"/><use class="tk-pair" style="--photo:tk-recipe-0-1-3-4-6-1" href="#tk-s4" transform="translate(-40.908 -35.656) scale(77.04)"/><use class="tk-ring" style="--photo:tk-recipe-0-1-3-4-6-2" href="#tk-s6" transform="translate(-36.864 -33.9) scale(72)"/></g></g>
+   <g class="tk-reply" data-lag="0.072" data-angle="10" data-x="9.8" data-y="5.1" data-odd="0" data-band="1"><g class="tk-piece"><use class="tk-original" href="#tk-s3" transform="translate(-34.992 -33.756) scale(72)"/><use class="tk-pair" href="#tk-s4" transform="translate(-40.908 -35.656) scale(77.04)"/><use class="tk-ring" href="#tk-s6" transform="translate(-36.864 -33.9) scale(72)"/></g></g>
   </g>
   <g transform="translate(-108 112.904)" data-floor="1">
-   <g class="tk-reply" style="--step:tk-reply-31;--burst:0.011s;--angle:-10deg;--x:-14.7px;--y:10.2px"><g class="tk-piece"><use class="tk-original" style="--photo:tk-recipe-1-2-1-1-2-0" href="#tk-s1" transform="translate(-35.136 -36.852) scale(72)"/><use class="tk-pair" style="--photo:tk-recipe-1-2-1-1-2-1" href="#tk-s1" transform="translate(-35.136 -36.852) scale(72)"/><use class="tk-ring" style="--photo:tk-recipe-1-2-1-1-2-2" href="#tk-s2" transform="translate(-41.904 -34.476) scale(72)"/></g></g>
+   <g class="tk-reply" data-lag="0.011" data-angle="-10" data-x="-14.7" data-y="10.2" data-odd="1" data-band="2"><g class="tk-piece"><use class="tk-original" href="#tk-s1" transform="translate(-35.136 -36.852) scale(72)"/><use class="tk-pair" href="#tk-s1" transform="translate(-35.136 -36.852) scale(72)"/><use class="tk-ring" href="#tk-s2" transform="translate(-41.904 -34.476) scale(72)"/></g></g>
   </g>
   <g transform="translate(-36 112.904)" data-floor="1">
-   <g class="tk-reply" style="--step:tk-reply-29;--burst:0.095s;--angle:-10deg;--x:-4.9px;--y:10.2px"><g class="tk-piece"><use class="tk-original" style="--photo:tk-recipe-1-1-1-1-6-0" href="#tk-s1" transform="translate(-35.136 -36.852) scale(72)"/><use class="tk-pair" style="--photo:tk-recipe-1-1-1-1-6-1" href="#tk-s1" transform="translate(-35.136 -36.852) scale(72)"/><use class="tk-ring" style="--photo:tk-recipe-1-1-1-1-6-2" href="#tk-s6" transform="translate(-36.864 -33.9) scale(72)"/></g></g>
+   <g class="tk-reply" data-lag="0.095" data-angle="-10" data-x="-4.9" data-y="10.2" data-odd="1" data-band="1"><g class="tk-piece"><use class="tk-original" href="#tk-s1" transform="translate(-35.136 -36.852) scale(72)"/><use class="tk-pair" href="#tk-s1" transform="translate(-35.136 -36.852) scale(72)"/><use class="tk-ring" href="#tk-s6" transform="translate(-36.864 -33.9) scale(72)"/></g></g>
   </g>
   <g transform="translate(36 112.904)" data-floor="1">
-   <g class="tk-reply" style="--step:tk-reply-21;--burst:0.095s;--angle:10deg;--x:4.9px;--y:10.2px"><g class="tk-piece"><use class="tk-original" style="--photo:tk-recipe-1-1-3-1-6-0" href="#tk-s3" transform="translate(-34.992 -33.756) scale(72)"/><use class="tk-pair" style="--photo:tk-recipe-1-1-3-1-6-1" href="#tk-s1" transform="translate(-35.136 -36.852) scale(72)"/><use class="tk-ring" style="--photo:tk-recipe-1-1-3-1-6-2" href="#tk-s6" transform="translate(-36.864 -33.9) scale(72)"/></g></g>
+   <g class="tk-reply" data-lag="0.095" data-angle="10" data-x="4.9" data-y="10.2" data-odd="1" data-band="1"><g class="tk-piece"><use class="tk-original" href="#tk-s3" transform="translate(-34.992 -33.756) scale(72)"/><use class="tk-pair" href="#tk-s1" transform="translate(-35.136 -36.852) scale(72)"/><use class="tk-ring" href="#tk-s6" transform="translate(-36.864 -33.9) scale(72)"/></g></g>
   </g>
   <g transform="translate(108 112.904)" data-floor="1">
-   <g class="tk-reply" style="--step:tk-reply-25;--burst:0.011s;--angle:10deg;--x:14.7px;--y:10.2px"><g class="tk-piece"><use class="tk-original" style="--photo:tk-recipe-1-2-2-1-2-0" href="#tk-s2" transform="translate(-41.904 -34.476) scale(72)"/><use class="tk-pair" style="--photo:tk-recipe-1-2-2-1-2-1" href="#tk-s1" transform="translate(-35.136 -36.852) scale(72)"/><use class="tk-ring" style="--photo:tk-recipe-1-2-2-1-2-2" href="#tk-s2" transform="translate(-41.904 -34.476) scale(72)"/></g></g>
+   <g class="tk-reply" data-lag="0.011" data-angle="10" data-x="14.7" data-y="10.2" data-odd="1" data-band="2"><g class="tk-piece"><use class="tk-original" href="#tk-s2" transform="translate(-41.904 -34.476) scale(72)"/><use class="tk-pair" href="#tk-s1" transform="translate(-35.136 -36.852) scale(72)"/><use class="tk-ring" href="#tk-s2" transform="translate(-41.904 -34.476) scale(72)"/></g></g>
   </g>
   <g transform="translate(-72 134.936)" data-floor="1">
-   <g class="tk-reply" style="--step:tk-reply-30;--burst:0.035s;--angle:-10deg;--x:-9.8px;--y:15.3px"><g class="tk-piece"><use class="tk-original" style="--photo:tk-recipe-0-2-1-4-2-0" href="#tk-s1" transform="translate(-35.136 -36.852) scale(72)"/><use class="tk-pair" style="--photo:tk-recipe-0-2-1-4-2-1" href="#tk-s4" transform="translate(-40.908 -35.656) scale(77.04)"/><use class="tk-ring" style="--photo:tk-recipe-0-2-1-4-2-2" href="#tk-s2" transform="translate(-41.904 -34.476) scale(72)"/></g></g>
+   <g class="tk-reply" data-lag="0.035" data-angle="-10" data-x="-9.8" data-y="15.3" data-odd="0" data-band="2"><g class="tk-piece"><use class="tk-original" href="#tk-s1" transform="translate(-35.136 -36.852) scale(72)"/><use class="tk-pair" href="#tk-s4" transform="translate(-40.908 -35.656) scale(77.04)"/><use class="tk-ring" href="#tk-s2" transform="translate(-41.904 -34.476) scale(72)"/></g></g>
   </g>
   <g transform="translate(0 134.936)" data-floor="1">
-   <g class="tk-reply" style="--step:tk-reply-22;--burst:0.077s;--angle:-10deg;--x:0px;--y:15.3px"><g class="tk-piece"><use class="tk-original" style="--photo:tk-recipe-0-1-3-4-6-0" href="#tk-s3" transform="translate(-34.992 -33.756) scale(72)"/><use class="tk-pair" style="--photo:tk-recipe-0-1-3-4-6-1" href="#tk-s4" transform="translate(-40.908 -35.656) scale(77.04)"/><use class="tk-ring" style="--photo:tk-recipe-0-1-3-4-6-2" href="#tk-s6" transform="translate(-36.864 -33.9) scale(72)"/></g></g>
+   <g class="tk-reply" data-lag="0.077" data-angle="-10" data-x="0" data-y="15.3" data-odd="0" data-band="1"><g class="tk-piece"><use class="tk-original" href="#tk-s3" transform="translate(-34.992 -33.756) scale(72)"/><use class="tk-pair" href="#tk-s4" transform="translate(-40.908 -35.656) scale(77.04)"/><use class="tk-ring" href="#tk-s6" transform="translate(-36.864 -33.9) scale(72)"/></g></g>
   </g>
   <g transform="translate(72 134.936)" data-floor="1">
-   <g class="tk-reply" style="--step:tk-reply-24;--burst:0.035s;--angle:10deg;--x:9.8px;--y:15.3px"><g class="tk-piece"><use class="tk-original" style="--photo:tk-recipe-0-2-2-4-2-0" href="#tk-s2" transform="translate(-41.904 -34.476) scale(72)"/><use class="tk-pair" style="--photo:tk-recipe-0-2-2-4-2-1" href="#tk-s4" transform="translate(-40.908 -35.656) scale(77.04)"/><use class="tk-ring" style="--photo:tk-recipe-0-2-2-4-2-2" href="#tk-s2" transform="translate(-41.904 -34.476) scale(72)"/></g></g>
+   <g class="tk-reply" data-lag="0.035" data-angle="10" data-x="9.8" data-y="15.3" data-odd="0" data-band="2"><g class="tk-piece"><use class="tk-original" href="#tk-s2" transform="translate(-41.904 -34.476) scale(72)"/><use class="tk-pair" href="#tk-s4" transform="translate(-40.908 -35.656) scale(77.04)"/><use class="tk-ring" href="#tk-s2" transform="translate(-41.904 -34.476) scale(72)"/></g></g>
   </g>
   <g transform="translate(-36 156.968)" data-floor="1">
-   <g class="tk-reply" style="--step:tk-reply-23;--burst:0.033s;--angle:-10deg;--x:-4.9px;--y:20.4px"><g class="tk-piece"><use class="tk-original" style="--photo:tk-recipe-1-2-3-1-2-0" href="#tk-s3" transform="translate(-34.992 -33.756) scale(72)"/><use class="tk-pair" style="--photo:tk-recipe-1-2-3-1-2-1" href="#tk-s1" transform="translate(-35.136 -36.852) scale(72)"/><use class="tk-ring" style="--photo:tk-recipe-1-2-3-1-2-2" href="#tk-s2" transform="translate(-41.904 -34.476) scale(72)"/></g></g>
+   <g class="tk-reply" data-lag="0.033" data-angle="-10" data-x="-4.9" data-y="20.4" data-odd="1" data-band="2"><g class="tk-piece"><use class="tk-original" href="#tk-s3" transform="translate(-34.992 -33.756) scale(72)"/><use class="tk-pair" href="#tk-s1" transform="translate(-35.136 -36.852) scale(72)"/><use class="tk-ring" href="#tk-s2" transform="translate(-41.904 -34.476) scale(72)"/></g></g>
   </g>
   <g transform="translate(36 156.968)" data-floor="1">
-   <g class="tk-reply" style="--step:tk-reply-26;--burst:0.033s;--angle:10deg;--x:4.9px;--y:20.4px"><g class="tk-piece"><use class="tk-original" style="--photo:tk-recipe-1-2-2-1-2-0" href="#tk-s2" transform="translate(-41.904 -34.476) scale(72)"/><use class="tk-pair" style="--photo:tk-recipe-1-2-2-1-2-1" href="#tk-s1" transform="translate(-35.136 -36.852) scale(72)"/><use class="tk-ring" style="--photo:tk-recipe-1-2-2-1-2-2" href="#tk-s2" transform="translate(-41.904 -34.476) scale(72)"/></g></g>
+   <g class="tk-reply" data-lag="0.033" data-angle="10" data-x="4.9" data-y="20.4" data-odd="1" data-band="2"><g class="tk-piece"><use class="tk-original" href="#tk-s2" transform="translate(-41.904 -34.476) scale(72)"/><use class="tk-pair" href="#tk-s1" transform="translate(-35.136 -36.852) scale(72)"/><use class="tk-ring" href="#tk-s2" transform="translate(-41.904 -34.476) scale(72)"/></g></g>
   </g>
   <g transform="translate(0 179)" data-floor="1">
-   <g class="tk-reply" style="--step:tk-reply-27;--burst:0.008s;--angle:10deg;--x:0px;--y:25.5px"><g class="tk-piece"><use class="tk-original" style="--photo:tk-recipe-0-2-2-4-2-0" href="#tk-s2" transform="translate(-41.904 -34.476) scale(72)"/><use class="tk-pair" style="--photo:tk-recipe-0-2-2-4-2-1" href="#tk-s4" transform="translate(-40.908 -35.656) scale(77.04)"/><use class="tk-ring" style="--photo:tk-recipe-0-2-2-4-2-2" href="#tk-s2" transform="translate(-41.904 -34.476) scale(72)"/></g></g>
+   <g class="tk-reply" data-lag="0.008" data-angle="10" data-x="0" data-y="25.5" data-odd="0" data-band="2"><g class="tk-piece"><use class="tk-original" href="#tk-s2" transform="translate(-41.904 -34.476) scale(72)"/><use class="tk-pair" href="#tk-s4" transform="translate(-40.908 -35.656) scale(77.04)"/><use class="tk-ring" href="#tk-s2" transform="translate(-41.904 -34.476) scale(72)"/></g></g>
   </g>
  </svg>
 </figure>
@@ -119,17 +121,17 @@
 </section>
 <div class="tk-story">
  <section class="tk-idea" aria-label="Концепция">
-  <p>В&nbsp;основу концепции лег принцип конструктора, в&nbsp;котором каждая сушина&nbsp;— отдельная деталь. Достаточно было один&nbsp;раз снять по&nbsp;кусочку каждого вида, чтобы собирать из&nbsp;снимков самые разные сеты.</p>
+  <p>Раньше даже из-за одного нового ролла поварам приходилось заново готовить весь сет, а&nbsp;фотографу&nbsp;— переснимать его. Теперь достаточно открыть конструктор, заменить ролл и&nbsp;скачать готовое видео.</p>
   <figure class="tk-film">
    <video controls id="tk-film-0" width="1440" height="900" aria-label="Как из одного ролла получается целый сет и меняется его состав" muted loop playsinline preload="none" poster="assets/film-0-poster-b1a8f053e3e5.jpg" src="assets/film-0-6871f653e1e4.mp4"></video>
    <button type="button" aria-controls="tk-film-0" aria-label="Воспроизвести"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="tk-play" d="M6 3.5v17L21 12z"/><path class="tk-pause" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg></button>
   </figure>
-  <p>Привычную изометрию сохранили, чтобы показать ролл во&nbsp;всей красе&nbsp;— и&nbsp;начинку, и&nbsp;толщину. Фирменным штрихом стала анимация, в&nbsp;которой роллы то&nbsp;дружно подпрыгивают, то&nbsp;пускают волну.</p>
+  <p>Фотография одной сушины стала деталью конструктора. Каждый вид снимают один&nbsp;раз, а&nbsp;снимок используют в&nbsp;самых разных сетах. Привычную изометрию сохранили, чтобы были видны и&nbsp;начинка, и&nbsp;толщина ролла.</p>
  </section>
  <section class="tk-generator">
   <header>
    <h2>Генератор</h2>
-   <p>В&nbsp;студии разработали удобный генератор, чтобы команда «Тэйкидо» могла сама собирать сеты из&nbsp;готовых снимков. В&nbsp;нем легко менять состав и&nbsp;пробовать разные раскладки.</p>
+   <p>В&nbsp;студии разработали удобный генератор, в&nbsp;котором команда «Тэйкидо» сама выбирает состав сета, раскладку и&nbsp;характер движения. Роллы то&nbsp;дружно подпрыгивают, то&nbsp;пускают волну.</p>
   </header>
   <figure class="tk-film tk-mac"><div class="tk-mac-bar" aria-hidden="true"><i></i></div>
    <video controls id="tk-film-1" width="1440" height="900" aria-label="Загрузка фотографий, расстановка роллов и редактирование сета" muted loop playsinline preload="none" poster="assets/film-1-poster-dd03a0a73a8f.jpg" src="assets/film-1-5240801134c4.mp4"></video>

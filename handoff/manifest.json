@@ -6,6 +6,8 @@
     "css": "announcement.css",
     "controller": "playback.js",
     "coverStyle": "live/cover.css",
+    "coverLibrary": "live/gsap.min.js",
+    "coverScript": "live/cover.js",
     "finaleScript": "live/finale.js",
     "pattern": "assets/checks.svg"
   },
@@ -84,9 +86,9 @@
       "fps": 60,
       "frames": 492,
       "durationSeconds": 8.2,
-      "bitrateBps": 6212090,
-      "bytes": 6374635,
-      "sha256": "5812e32f7f82373e339abca7f2f81575656963fd7e1785a7772b1d5e6ad289c7"
+      "bitrateBps": 6179990,
+      "bytes": 6341724,
+      "sha256": "ded74023225cdc71c6c8769b57c21be75a5bc27bd0e544d5dad082abc9fad16e"
     },
     "cover-wide": {
       "src": "video/cover-wide.mp4",
@@ -96,9 +98,9 @@
       "fps": 60,
       "frames": 492,
       "durationSeconds": 8.2,
-      "bitrateBps": 7031745,
-      "bytes": 7214780,
-      "sha256": "ab8b645c0338c3f78e6ca19f9ba2e1dfcf5b1a3bb3bad85a731d06eb0b63cb46"
+      "bitrateBps": 7041477,
+      "bytes": 7224763,
+      "sha256": "32180bdbda01ede070520e0f68805d095b1fbca0c1c085851e693b99a0ed46ab"
     },
     "finale-mobile": {
       "src": "video/finale-mobile.mp4",
